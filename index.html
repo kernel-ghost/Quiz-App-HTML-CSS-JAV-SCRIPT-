@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizVerse — The Ultimate Quiz Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- AMBIENT BACKGROUND PARTICLES -->
+    <div class="bg-layer" id="bg-layer">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div id="app">
+
+      <!-- ═══════════════════════════════════════ -->
+      <!--              START SCREEN               -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="start-screen">
+        <div class="start-badge">🎯 Test Your Knowledge</div>
+        <h1 class="start-title">Quiz<span class="title-accent">Verse</span></h1>
+        <p class="start-subtitle">
+          5 worlds. 75 questions. One ultimate challenge.<br />
+          Choose your arena and prove what you know.
+        </p>
+        <button id="start-btn">
+          <span>Enter QuizVerse</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="start-hint">15 questions · 20 seconds each · Instant feedback</p>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!--           CATEGORY SCREEN               -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="category-screen" class="hidden">
+        <div class="category-header">
+          <h2 class="category-title">Choose Your <span class="title-accent">Arena</span></h2>
+          <p class="category-subtitle">Each world has its own identity. Pick wisely.</p>
+        </div>
+
+        <div class="semicircle-stage">
+          <div class="category-card" data-category="history" style="--i:0">
+            <div class="card-glow"></div>
+            <div class="card-icon">🏛️</div>
+            <h3 class="card-name">Life &amp; History</h3>
+            <p class="card-desc">Civilisations, legends &amp; timeless stories</p>
+            <span class="card-count">15 Questions</span>
+            <div class="card-particles">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="sports" style="--i:1">
+            <div class="card-glow"></div>
+            <div class="card-icon">⚽</div>
+            <h3 class="card-name">Sports</h3>
+            <p class="card-desc">Records, athletes &amp; iconic moments</p>
+            <span class="card-count">15 Questions</span>
+            <div class="card-particles">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="tech" style="--i:2">
+            <div class="card-glow"></div>
+            <div class="card-icon">💻</div>
+            <h3 class="card-name">Tech &amp; Cyber</h3>
+            <p class="card-desc">Web dev, cybersecurity &amp; the digital world</p>
+            <span class="card-count">15 Questions</span>
+            <div class="card-particles">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="education" style="--i:3">
+            <div class="card-glow"></div>
+            <div class="card-icon">📚</div>
+            <h3 class="card-name">General Education</h3>
+            <p class="card-desc">Maths, science, language &amp; the arts</p>
+            <span class="card-count">15 Questions</span>
+            <div class="card-particles">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="category-card" data-category="nature" style="--i:4">
+            <div class="card-glow"></div>
+            <div class="card-icon">🌿</div>
+            <h3 class="card-name">Nature &amp; Earth</h3>
+            <p class="card-desc">Ecosystems, wildlife &amp; our living planet</p>
+            <span class="card-count">15 Questions</span>
+            <div class="card-particles">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!--              QUIZ SCREEN                -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="quiz-screen" class="hidden">
+
+        <div id="quiz-topbar">
+          <button id="quit-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Quit
+          </button>
+          <span id="category-label">Tech &amp; Cyber</span>
+          <span id="question-counter">1 / 15</span>
+        </div>
+
+        <div id="progress-bar-container">
+          <div id="progress-bar"></div>
+        </div>
+
+        <div id="timer-row">
+          <div id="timer-track">
+            <div id="timer-fill"></div>
+          </div>
+          <span id="timer-text">20s</span>
+        </div>
+
+        <div id="question-box">
+          <p id="question-number">Question 01</p>
+          <p id="question-text">Question loads here</p>
+        </div>
+
+        <div id="options-box">
+          <button class="option-btn" data-index="0"></button>
+          <button class="option-btn" data-index="1"></button>
+          <button class="option-btn" data-index="2"></button>
+          <button class="option-btn" data-index="3"></button>
+        </div>
+
+        <div id="feedback-bar" class="hidden">
+          <span id="feedback-icon">✅</span>
+          <span id="feedback-text">Correct! Well done.</span>
+        </div>
+
+        <button id="next-btn" class="hidden">
+          Next Question
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!--             RESULT SCREEN               -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="result-screen" class="hidden">
+        <div id="result-icon">🏆</div>
+        <h2 id="result-title">Quiz Complete!</h2>
+        <div id="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="ring-text">
+            <span id="score-number">0</span>
+            <span class="ring-total" id="ring-total">/ 15</span>
+          </div>
+        </div>
+        <p id="score-message">Keep practising!</p>
+        <div id="result-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-correct">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-wrong">0</span>
+            <span class="stat-label">Wrong</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-percent">0%</span>
+            <span class="stat-label">Score</span>
+          </div>
+        </div>
+        <div id="result-actions">
+          <button id="restart-btn">Try Again</button>
+          <button id="change-category-btn">Change Category</button>
+        </div>
+      </div>
+
+    </div><!-- end #app -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
